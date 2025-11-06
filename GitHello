@@ -1,0 +1,26 @@
+ function isEven(n) { // this is the function 
+     if(n < 0) {  // checks if the number is less than 0
+      return isEven(-n); // Recursion; if it's less than 0 it converts it to a positive
+      } else if(n === 1) { // when subtracting 2 until it gets down to 0 or 1, if its equal to 1, it's false, meaning an odd number
+      return false; 
+    } else if(n === 0) { // when subtracting 2 until it gets down to 0 or 1, if its equal to 0, it's true, meaning an even number
+      return true; 
+    } else {
+     return isEven(n-2); // keeps subtracting 2 until it's 0 or 1
+   }
+ }
+ let n1 = 75; // number 1
+ let n2 = 50; // number 2
+ let n3 = -1; // number 3
+
+// Testing 
+console.log(`${n1} is ${isEven(n1) ? "Even" : "Odd"} `); // Output: 75 is Odd
+console.log(`${n2} is ${isEven(n2) ? "Even" : "Odd"} `); // Output: 50 is Even
+console.log(`${n3} is ${isEven(n3) ? "Even" : "Odd"} `); // Output: -1 is Odd
+
+// note for self: on the ? "Even" : "Odd" part
+// That's called a ternary operator, written like: condition ? expressionIfTrue : expressionIfFalse;
+// "?" asks if its true or false 
+// value_if_true --> Basically acts as a placeholder value for if the statement is true
+// value_if_false --> Basically acts as a placeholder value for if the statement is false
+
